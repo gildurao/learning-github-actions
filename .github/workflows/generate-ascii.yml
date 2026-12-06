@@ -3,13 +3,22 @@ name: Generate ASCII Artwork
 on: push
 
 jobs:
-  ascii_job:
+  build_job_1:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repo
-        uses: actions/checkout@v7
-
-      - name: Executing Script
-        run: |
-          chmod +x ./ascii-script.sh
-          ./ascii-script.sh
+      - name: Install cowsay
+        run: sudo apt-get install cowsay -y
+      - name: Executing Cowsay CMD
+        run: cowsay -f dragon "Run for cover, I am a DRAGON....RAWR" >> dragon.txt
+  test_job_2:
+    runs-on: ubuntu-latest
+    needs: build_job_1
+    steps:
+      - name: test file exists
+        run: grep -i "dragon" dragon.txt
+  test_job_3:
+    needs: test_job_2
+    runs-on: ubuntu-latest
+    steps:
+      - name: read file
+        run: cat dragon.txt
